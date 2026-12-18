@@ -1,6 +1,6 @@
 # Fix Patterns in Template Engine Application Bugs
 
-## Template-side Fix (667/982)
+## Template-side Fix (666/982)
 - **Template Logic Modification (315):** This pattern involves correcting semantic or logical errors within the template’s control flow and expressions. Unlike syntax fixes, the code is grammatically correct but functionally wrong. It encompasses using appropriate tags/filters, correcting operation precedence in expressions, or handling client-side vs. server-side execution timing.
   - `(e.g., "I added string filters to build the url") (Liquid, Post #74052469)`
   - `(e.g., "You can use interpolation") (Pug, Post #66732888)`
@@ -13,13 +13,14 @@
 - **Template Logic Offloading (30):** This pattern involves moving complex computations from the template to the application backend.  It adheres to the principle of Separation of Concerns by ensuring that heavy logic (e.g., calculations, complex filtering) is handled by the host language rather than the presentation layer. Unlike Fix Application Logic, this represents a refactoring effort
   - `(e.g., "I suggest you to do the calculations in views.py, save them into variables and then pass it to template") (Django-Template, Post #64151516)`
   - `(e.g., "I would suggest creating a new Handlebars Helper to compare Object IDs") (Handlebars.js, Post #75788011)`
-- **Check Validity (22):** This pattern introduces conditional checks (defensive programming) to verify the existence or state of variables before use. It prevents runtime errors by checking if a variable is defined, not null, or satisfies specific constraints prior to rendering.
+- **Validity Check (21):** This pattern introduces conditional checks (defensive programming) to verify the existence or state of variables before use. It prevents runtime errors by checking if a variable is defined, not null, or satisfies specific constraints prior to rendering.
   - `(e.g., "In your jinja template first check to see if the value is set, and then if it is include it") (Jinja, Post #60139470)`
-## Host-side Fix (203/982)
+
+## Host-side Fix (204/982)
 - **Data Context Refinement (138):** This pattern focuses on adjusting the data preparation logic to ensure the context passed to the template matches its expectations. Unlike logic fixes, the overall control flow here is generally correct, but the specific data objects contain errors in type, structure, or visibility.
   - `(e.g., "but to stringify it: res.render("favorites", JSON.stringgify(data: print: favorites, page: true))") (EJS, Post #63663849)`
   - `(e.g., "you should pass it as a local") (ERB, Post #61521805)`
-- **Application Logic Refactoring (65):** This pattern involves rectifying defects in the control flow or architectural implementation of the backend application. It addresses scenarios where the application’s processing sequence or business logic is fundamentally incorrect, requiring structural modifications.
+- **Application Logic Refactoring (66):** This pattern involves rectifying defects in the control flow or architectural implementation of the backend application. It addresses scenarios where the application’s processing sequence or business logic is fundamentally incorrect, requiring structural modifications.
   - `(e.g. "In your controller, you should be using standard PHP concatenation") (Blade, Post #67957147)`
   - `(e.g., "You may move the JAVA calls into your controller and put the result into the view model") (Thymeleaf, Post #66048129)`
 
